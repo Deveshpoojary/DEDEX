@@ -1,21 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 20%;
+    --input: 0 0% 10%;
+    --ring: 25 95% 53%;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-black text-white;
+    background: linear-gradient(0deg, #000000 0%, #111111 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 }
+
+/* Pixel Font */
+.pixel-font {
+  font-family: 'JetBrains Mono', 'Orbitron', monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Pixel Grid Background */
+.pixel-grid {
+  background-image: 
+    linear-gradient(rgba(255, 107, 0, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 107, 0, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.pixel-border {
+  border: 2px solid;
+  border-image: linear-gradient(45deg, #ff6b00, #ffffff, #ff6b00) 1;
+  position: relative;
+}
+
+.pixel-border::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #ff6b00, #ffffff, #ff6b00);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* Animations */
+@keyframes pixelGlow {
+  0%, 100% { 
+    box-shadow: 
+      0 0 5px #ff6b00,
+      0 0 10px #ff6b00,
+      0 0 15px #ff6b00,
+      inset 0 0 5px rgba(255, 107, 0, 0.1);
+  }
+  50% { 
+    box-shadow: 
+      0 0 10px #ff6b00,
+      0 0 20px #ff6b00,
+      0 0 30px #ff6b00,
+      inset 0 0 10px rgba(255, 107, 0, 0.2);
+  }
+}
+
+@keyframes pixelPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-pixel-glow {
+  animation: pixelGlow 2s ease-in-out infinite;
+}
+
+.animate-pixel-pulse {
+  animation: pixelPulse 1.5s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #ff6b00, #ffffff);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #ff8c00, #f0f0f0);
+}
+
